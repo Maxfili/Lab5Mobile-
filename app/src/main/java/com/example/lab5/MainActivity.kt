@@ -3,45 +3,36 @@ package com.example.lab5
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.ViewModelProvider
+import com.example.lab5.data.AppContainer
+import com.example.lab5.ui.flightsearch.FlightSearchScreen
+import com.example.lab5.ui.flightsearch.FlightSearchViewModel
 import com.example.lab5.ui.theme.Lab5Theme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val repository = AppContainer.provideRepository(applicationContext)
+        val flightSearchViewModel = ViewModelProvider(
+            this,
+            FlightSearchViewModel.factory(repository)
+        )[FlightSearchViewModel::class.java]
+
         setContent {
-            Lab5Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            Lab5Theme(darkTheme = false, dynamicColor = false) {
+                val uiState by flightSearchViewModel.uiState.collectAsStateWithLifecycle()
+
+                FlightSearchScreen(
+                    uiState = uiState,
+                    onQueryChanged = flightSearchViewModel::onQueryChanged,
+                    onSearchRequested = flightSearchViewModel::onSearchRequested,
+                    onAirportSelected = flightSearchViewModel::onAirportSelected,
+                    onFavoriteToggle = flightSearchViewModel::onFavoriteToggle,
+                    onFavoriteRemoved = flightSearchViewModel::onFavoriteRemoved
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    Lab5Theme {
-        Greeting("Android")
     }
 }
