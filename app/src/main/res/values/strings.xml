@@ -1,3 +1,16 @@
 <resources>
-    <string name="app_name">Lab5</string>
+    <string name="app_name">Flight Search</string>
+    <string name="search_placeholder">Enter departure airport</string>
+    <string name="search_description">Search airport</string>
+    <string name="microphone_description">Microphone</string>
+    <string name="favorite_routes">Favorite routes</string>
+    <string name="flights_from">Flights from %1$s</string>
+    <string name="depart_label">DEPART</string>
+    <string name="arrive_label">ARRIVE</string>
+    <string name="add_favorite">Add to favorites</string>
+    <string name="remove_favorite">Remove from favorites</string>
+    <string name="no_airports_found">No airports match "%1$s".</string>
+    <string name="no_favorites">No favorite routes yet. Search for an airport and save a destination.</string>
+    <string name="no_flights">No flights available from %1$s.</string>
+    <string name="loading_message">Loading saved search…</string>
 </resources>
